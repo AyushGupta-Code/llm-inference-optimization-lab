@@ -30,6 +30,19 @@ Use a dedicated NVIDIA runner, one experiment at a time. Capture `nvidia-smi -q`
 `nvidia-smi topo -m`, and `pip freeze` with results. Resolve the exact Hugging Face
 commit once, then reuse it on both GPU types and across environments.
 
+Run the fixed-shape Transformers matrix and write raw trials, package versions,
+GPU information, and target scores to a new directory. Use `--quality` after
+installing the evaluation dependencies to include full HellaSwag accuracy.
+Run once per GPU type. Use `--tiny` in place of `--revision` to verify the
+matrix on CPU. That mode labels all target scores as smoke evidence.
+
+```bash
+export REV=$(python -c 'from huggingface_hub import model_info; print(model_info("Qwen/Qwen2.5-7B").sha)')
+python -m lab.matrix --revision "$REV" --quality --out results/h100
+```
+
+For individual experiments and ablations:
+
 ```bash
 export REV=$(python -c 'from huggingface_hub import model_info; print(model_info("Qwen/Qwen2.5-7B").sha)')
 common=(--revision "$REV" --prompt 4096 --batch 4 --tokens 128 --warmup 3 --repeats 10)
