@@ -1,0 +1,132 @@
+{
+  "config": {
+    "model": "Qwen/Qwen2.5-7B",
+    "revision": null,
+    "engine": "eager",
+    "attention": "sdpa",
+    "cache": "dynamic",
+    "quantization": "none",
+    "pruning": "2:4",
+    "rank_fraction": 0.25,
+    "tp": 1,
+    "device": "cpu",
+    "prompt": 16,
+    "batch": 1,
+    "tokens": 6,
+    "repeats": 5,
+    "warmup": 2,
+    "seed": 42,
+    "tiny": true
+  },
+  "runtime": {
+    "packages": {
+      "torch": "2.8.0+cpu",
+      "transformers": "4.55.4"
+    },
+    "cuda": null,
+    "dtype": "torch.float32",
+    "cpu_threads": 1,
+    "devices": [
+      "cpu"
+    ]
+  },
+  "model": {
+    "checkpoint_revision": null,
+    "model_footprint_bytes": 427296
+  },
+  "memory": {},
+  "summary": {
+    "total_ms": 5.60756400000173,
+    "tokens_per_s": 1069.9833296593938,
+    "first_token_ms": 1.1679369999910705,
+    "decode_ms_per_step": 0.8879254000021319,
+    "decode_tokens_per_s": 1126.2207388116153
+  },
+  "samples": [
+    {
+      "total_s": 0.00560756400000173,
+      "first_token_s": 0.0011679369999910705,
+      "decode_s": 0.00443962700001066,
+      "generated_tokens": 6,
+      "continuation_tokens": 5,
+      "token_ids": [
+        [
+          27,
+          95,
+          205,
+          205,
+          205,
+          205
+        ]
+      ]
+    },
+    {
+      "total_s": 0.005333987000028628,
+      "first_token_s": 0.001395808000040688,
+      "decode_s": 0.00393817899998794,
+      "generated_tokens": 6,
+      "continuation_tokens": 5,
+      "token_ids": [
+        [
+          27,
+          95,
+          205,
+          205,
+          205,
+          205
+        ]
+      ]
+    },
+    {
+      "total_s": 0.004392382999981237,
+      "first_token_s": 0.0009577399999898262,
+      "decode_s": 0.0034346429999914108,
+      "generated_tokens": 6,
+      "continuation_tokens": 5,
+      "token_ids": [
+        [
+          27,
+          95,
+          205,
+          205,
+          205,
+          205
+        ]
+      ]
+    },
+    {
+      "total_s": 0.009692280000024311,
+      "first_token_s": 0.0010089159999893127,
+      "decode_s": 0.008683364000034999,
+      "generated_tokens": 6,
+      "continuation_tokens": 5,
+      "token_ids": [
+        [
+          27,
+          95,
+          205,
+          205,
+          205,
+          205
+        ]
+      ]
+    },
+    {
+      "total_s": 0.007264136999992843,
+      "first_token_s": 0.0019075480000196876,
+      "decode_s": 0.005356588999973155,
+      "generated_tokens": 6,
+      "continuation_tokens": 5,
+      "token_ids": [
+        [
+          27,
+          95,
+          205,
+          205,
+          205,
+          205
+        ]
+      ]
+    }
+  ]
+}
