@@ -1,9 +1,21 @@
 # LLM Inference Optimization Lab
 
 A reproducible benchmark for cached greedy decoding of Qwen2.5-7B, with a small
-seeded Llama workload for local verification. The GPU targets are 38% lower
-decode latency, 2.1× end-to-end throughput, 45% lower model memory, and at least
-97% retained baseline accuracy. See [Results](RESULTS.md) for measured evidence.
+seeded Llama workload for local verification.
+
+## Benchmark metrics
+
+| Metric | Qwen2.5-7B target on H100/A100 | Verified CPU smoke result |
+| --- | ---: | --- |
+| Median decode latency | 38% lower | 48.0% lower (1.453 ms to 0.756 ms per step) |
+| End-to-end throughput | 2.1× baseline tokens/s | 1.30× (687.9 to 895.2 tokens/s) |
+| Model memory footprint | 45% lower | 28.8% lower with low-rank pruning |
+| Accuracy retention | At least 97% of baseline HellaSwag accuracy | Unmeasured |
+
+**GPU verification pending.** The CPU timing compares eager and compiled decode
+on a two-layer Llama with random weights. The CPU memory figure measures a
+separate low-rank pruning run. See [Results](RESULTS.md) for the raw reports
+and [GPU runs](#gpu-runs) for the reproduction commands.
 
 ## Setup
 
